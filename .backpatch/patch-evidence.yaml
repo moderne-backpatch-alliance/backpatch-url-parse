@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 1.4.8-backpatch-00001
+baseline: v1.4.7+backpatch.baseline
+fixes:
+  - cve: CVE-2021-27515
+    upstream_fix_url: https://github.com/unshiftio/url-parse/commit/d1e7e8822f26e8a49794b757123b51386325b2b0
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2021-27515
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-url-parse/commit/bb16602fb3e2
+    basis: backport
+    artifacts:
+      - url-parse
+    note: "New in this release; upstream's fix in 1.5.0 (d1e7e88), as-is, with its tests."
+tests:
+  commit: bb16602fb3e2e7530e4afec8fe0f3a3ee193de8f
+  command: browserify and uglifyjs rebuild dist/ as 1.4.7's prepublishOnly does, npm pack --ignore-scripts, then mocha test/test.js on Node.js 12.22.12 with the packed index.js, each test recorded into the JUnit report
+  runtime: Node.js v12.22.12 (build and tests), npm pack on Node.js v22.16.0, macOS 27.2 arm64
+  report: url-parse-1.4.8-backpatch-00001-tests.zip
+  report_sha256: 29ae2c90bf27cc951b0241e867565e6618ce3245312441fcfa030b37089272ed
+  result: pass
+  note: "upstream's mocha suite (test/test.js) on Node.js 12 at the tested commit: 85 tests, 85 passed, 0 failed, 0 skipped. The CVE tests (test/test.js), with this release's production lines reverted at the tested commit: 85 tests, 78 passed, 7 failed, 0 skipped; with them: 85 tests, 85 passed, 0 failed, 0 skipped. Built with browserify 16.2.3 and uglify-js 3.4.8 for dist/ (1.4.7's prepublishOnly), npm pack --ignore-scripts in a directory named url-parse, 2 of npmjs's 7 files for 1.4.7 are identical; the rest are dist/url-parse.js, dist/url-parse.min.js, dist/url-parse.min.js.map, index.js, package.json. The archive's file-origins.yaml maps each packaged file to the commit, or names its inputs and build."
