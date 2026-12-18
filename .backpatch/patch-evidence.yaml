@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 1.4.8-backpatch-00002
+release: 1.4.8-backpatch-00003
 baseline: v1.4.7+backpatch.baseline
 fixes:
   - cve: CVE-2021-27515
@@ -18,12 +18,20 @@ fixes:
     basis: backport
     artifacts:
       - url-parse
-    note: "New in this release; upstream's fix in 1.5.2 (81ab967) with its repairs 94872e7 and 2d9ac2c and the 1.5.1 commits it builds on (750d8e8, d2979b5, test-only 3ac7774 and af84da0), as-is, with its tests."
+    note: "Carried from 1.4.8-backpatch-00002; upstream's fix in 1.5.2 (81ab967) with its repairs 94872e7 and 2d9ac2c and the 1.5.1 commits it builds on (750d8e8, d2979b5, test-only 3ac7774 and af84da0), as-is, with its tests."
+  - cve: CVE-2022-0512
+    upstream_fix_url: https://github.com/unshiftio/url-parse/commit/9be7ee88afd2bb04e4d5a1a8da9a389ac13f8c40
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2022-0512
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-url-parse/compare/3be9e21f810f~1...7e39e078cd4d
+    basis: backport
+    artifacts:
+      - url-parse
+    note: "New in this release; upstream's fix in 1.5.6 (9be7ee8) with the 1.5.4 commits it builds on (993acbe, 15b1dbd, 53d4d6d, 5472388, 36dd8b4, test-only 0be9572), as-is, with its tests. Affects you if you read `username`, `password` or `auth` from a parsed URL, or set `auth`, `username` or `password` on one. url-parse now ends the userinfo at the last at sign before the host, so an at sign in a user name or password stays in the userinfo (CVE-2022-0512). `username` and `password` are now percent-encoded: a character such as a colon, an at sign or an equals sign in them reads back as its percent escape (`%3A`, `%40`, `%3D`), in `auth` and `href` too, and a password keeps every colon after the first instead of ending at the second. Decode the values with `decodeURIComponent` where your application needs the plain text. A percent sign in the userinfo that does not start a valid escape now makes parsing throw a `URIError`; catch it, or write the percent sign as `%25`. Setting `auth` now updates `username` and `password`, and setting `username` or `password` now updates `auth` and percent-encodes the value."
 tests:
-  commit: fc32ce4e7515b5137016bd710c28c740bdf6c1ed
+  commit: 7e39e078cd4dc09c2b3b7728a379626149e82ff6
   command: browserify and uglifyjs rebuild dist/ as 1.4.7's prepublishOnly does, npm pack --ignore-scripts, then mocha test/test.js on Node.js 12.22.12 with the packed index.js, each test recorded into the JUnit report
   runtime: Node.js v12.22.12 (build and tests), npm pack on Node.js v22.16.0, macOS 27.2 arm64
-  report: url-parse-1.4.8-backpatch-00002-tests.zip
-  report_sha256: 4d769acc60e3060de7c9831d133b64388cc89567efa1e4769ab83014c03aca20
+  report: url-parse-1.4.8-backpatch-00003-tests.zip
+  report_sha256: 600fbdf5b8333791365a4fd0c94e41c2c66ba0e146220dfd45a6c500e5b12763
   result: pass
-  note: "upstream's mocha suite (test/test.js) on Node.js 12 at the tested commit: 89 tests, 89 passed, 0 failed, 0 skipped. The CVE tests (test/test.js), with this release's production lines reverted at the tested commit: 89 tests, 80 passed, 9 failed, 0 skipped; with them: 89 tests, 89 passed, 0 failed, 0 skipped. Built with browserify 16.2.3 and uglify-js 3.4.8 for dist/ (1.4.7's prepublishOnly), npm pack --ignore-scripts in a directory named url-parse, 2 of npmjs's 7 files for 1.4.7 are identical; the rest are dist/url-parse.js, dist/url-parse.min.js, dist/url-parse.min.js.map, index.js, package.json. The archive's file-origins.yaml maps each packaged file to the commit, or names its inputs and build."
+  note: "upstream's mocha suite (test/test.js) on Node.js 12 at the tested commit: 94 tests, 94 passed, 0 failed, 0 skipped. The CVE tests (test/test.js), with this release's production lines reverted at the tested commit: 94 tests, 89 passed, 5 failed, 0 skipped; with them: 94 tests, 94 passed, 0 failed, 0 skipped. Built with browserify 16.2.3 and uglify-js 3.4.8 for dist/ (1.4.7's prepublishOnly), npm pack --ignore-scripts in a directory named url-parse, 2 of npmjs's 7 files for 1.4.7 are identical; the rest are dist/url-parse.js, dist/url-parse.min.js, dist/url-parse.min.js.map, index.js, package.json. The archive's file-origins.yaml maps each packaged file to the commit, or names its inputs and build."
