@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 1.4.8-backpatch-00005
+release: 1.4.8-backpatch-00006
 baseline: v1.4.7+backpatch.baseline
 fixes:
   - cve: CVE-2021-27515
@@ -42,12 +42,20 @@ fixes:
     basis: backport
     artifacts:
       - url-parse
-    note: "New in this release; upstream's fix in 1.5.8 (d5c6479) with its repair ce7a01f from 1.5.10, as-is, with its tests."
+    note: "Carried from 1.4.8-backpatch-00005; upstream's fix in 1.5.8 (d5c6479) with its repair ce7a01f from 1.5.10, as-is, with its tests."
+  - cve: CVE-2022-0691
+    upstream_fix_url: https://github.com/unshiftio/url-parse/commit/0e3fb542d60ddbf6933f22eb9b1e06e25eaa5b63
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2022-0691
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-url-parse/compare/1b1703e40759~1...499fa69e2ea6
+    basis: backport
+    artifacts:
+      - url-parse
+    note: "New in this release; upstream's fix in 1.5.9 (0e3fb54) with the 1.5.6 commit it builds on (193b44b), as-is, with its tests."
 tests:
-  commit: ee579e1ddcc552657a529f4454ef7f859dc325eb
+  commit: 499fa69e2ea6c05286dad0c20cebe2d2fec11c86
   command: browserify and uglifyjs rebuild dist/ as 1.4.7's prepublishOnly does, npm pack --ignore-scripts, then mocha test/test.js on Node.js 12.22.12 with the packed index.js, each test recorded into the JUnit report
   runtime: Node.js v12.22.12 (build and tests), npm pack on Node.js v22.16.0, macOS 27.2 arm64
-  report: url-parse-1.4.8-backpatch-00005-tests.zip
-  report_sha256: a3190ad0ea6d85abba526601f61bec85b8ea3a7ac7b7f93cf728ee1f562172af
+  report: url-parse-1.4.8-backpatch-00006-tests.zip
+  report_sha256: 3c5236ad3aefcd69fcdf778712a9ba6057bc022d7ea4dce81f0cd8de0af82213
   result: pass
   note: "upstream's mocha suite (test/test.js) on Node.js 12 at the tested commit: 96 tests, 96 passed, 0 failed, 0 skipped. The CVE tests (test/test.js), with this release's production lines reverted at the tested commit: 96 tests, 95 passed, 1 failed, 0 skipped; with them: 96 tests, 96 passed, 0 failed, 0 skipped. Built with browserify 16.2.3 and uglify-js 3.4.8 for dist/ (1.4.7's prepublishOnly), npm pack --ignore-scripts in a directory named url-parse, 2 of npmjs's 7 files for 1.4.7 are identical; the rest are dist/url-parse.js, dist/url-parse.min.js, dist/url-parse.min.js.map, index.js, package.json. The archive's file-origins.yaml maps each packaged file to the commit, or names its inputs and build."
